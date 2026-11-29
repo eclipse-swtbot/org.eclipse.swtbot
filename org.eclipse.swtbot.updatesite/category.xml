@@ -27,6 +27,9 @@
    <feature id="org.eclipse.swtbot.nebula.rangeslider" version="0.0.0">
       <category name="SWTBot - API"/>
    </feature>
+   <feature id="org.eclipse.swtbot.nebula.grid" version="0.0.0">
+      <category name="SWTBot - API"/>
+   </feature>
    <feature id="org.eclipse.swtbot.ide" version="0.0.0">
       <category name="SWTBot - IDE Integration"/>
    </feature>

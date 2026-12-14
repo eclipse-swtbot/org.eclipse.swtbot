@@ -116,7 +116,8 @@ public class SWTBotPreferences implements SWTBotPreferenceConstants {
 	/**
 	 * The default keyboard strategy. Defaults to org.eclipse.swtbot.swt.finder.keyboard.AWTKeyboardStrategy. To set
 	 * another default use the system property {@code org.eclipse.swtbot.keyboard.strategy}. This property must be set
-	 * to a subclass of {@link KeyboardStrategy}.
+	 * to a subclass of {@link KeyboardStrategy}. If AWT cannot be used, for example without a display, the SWT
+	 * strategy is used instead.
 	 *
 	 * @see KeyboardStrategy
 	 * @see Keyboard

@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2009, 2019 SWTBot Committers and others.
+ * Copyright (c) 2009, 2026 SWTBot Committers and others.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -37,6 +37,8 @@ public class SWTKeyboardStrategy extends AbstractKeyboardStrategy {
 
 	private Widget	widget;
 
+	private boolean	shiftPressed;
+
 	private static final Set<Integer>	specialKeys	= new HashSet<Integer>();
 
 	SWTKeyboardStrategy() {
@@ -50,6 +52,8 @@ public class SWTKeyboardStrategy extends AbstractKeyboardStrategy {
 	
 	@Override
 	public void pressKey(KeyStroke key) {
+		if ((key.getModifierKeys() & SWT.SHIFT) != 0)
+			shiftPressed = true;
 		Assert.isTrue(display.post(keyEvent(key, SWT.KeyDown)), "Could not post keyevent.");
 		display.wake();
 	}
@@ -58,6 +62,8 @@ public class SWTKeyboardStrategy extends AbstractKeyboardStrategy {
 	public void releaseKey(KeyStroke key) {
 		Assert.isTrue(display.post(keyEvent(key, SWT.KeyUp)), "Could not post keyevent.");
 		display.wake();
+		if ((key.getModifierKeys() & SWT.SHIFT) != 0)
+			shiftPressed = false;
 	}
 
 	private Event keyEvent(KeyStroke key, int type) {
@@ -73,6 +79,9 @@ public class SWTKeyboardStrategy extends AbstractKeyboardStrategy {
 		int naturalKey = key.getNaturalKey();
 		if (specialKeys.contains(naturalKey))
 			return 0;
+		// keystrokes name letters in upper case, but Display#post types the character as given
+		if (!shiftPressed)
+			return Character.toLowerCase((char) naturalKey);
 		return (char) naturalKey;
 	}
 

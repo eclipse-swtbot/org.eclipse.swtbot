@@ -1,5 +1,5 @@
 /*******************************************************************************
- * Copyright (c) 2008, 2020 Ketan Padegaonkar and others.
+ * Copyright (c) 2008, 2026 Ketan Padegaonkar and others.
  * All rights reserved. This program and the accompanying materials
  * are made available under the terms of the Eclipse Public License 2.0
  * which accompanies this distribution, and is available at
@@ -12,6 +12,7 @@
  *******************************************************************************/
 package org.eclipse.swtbot.swt.finder.keyboard;
 
+import java.awt.AWTError;
 import java.awt.Robot;
 
 import org.eclipse.swt.widgets.Display;
@@ -70,8 +71,16 @@ public class KeyboardFactory {
 	public static Keyboard getDefaultKeyboard(Widget widget, SelfDescribing description) {
 		try {
 			return new KeyboardFactory(Class.forName(SWTBotPreferences.KEYBOARD_STRATEGY)).keyboard(widget, description);
-		} catch (Exception e) {
+		} catch (Exception | LinkageError | AWTError e) {
+			// fall back to the AWT keyboard below
+		}
+		try {
 			return getAWTKeyboard();
+		} catch (Exception | LinkageError | AWTError e) {
+			// AWT cannot type without a display, e.g. on a headless SWT backend
+			SWTKeyboardStrategy strategy = new SWTKeyboardStrategy();
+			strategy.init(widget, description);
+			return new Keyboard(strategy);
 		}
 	}
 
